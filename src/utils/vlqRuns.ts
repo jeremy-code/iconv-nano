@@ -106,7 +106,7 @@ const decodeVlqRuns = (payload: VlqRunsPayload): VlqRuns => {
 
   /**
    * Since the output is immediately used in `buildVlqRunsTable` only to build
-   * the table, it is immmediately garbage collected.
+   * the table, it is immediately garbage collected.
    */
   return {
     cpStarts: cpStarts.subarray(0, runCount),

@@ -21,7 +21,7 @@ const YEN_CODE_POINT = 0xa5; // ¥
 const OVERLINE_CODE_POINT = 0x203e; // ‾
 
 /**
- * Steps from the specification will have commment "STEP_X".
+ * Steps from the specification will have comment "STEP_X".
  *
  * @see {@link https://encoding.spec.whatwg.org/#iso-2022-jp-encoder}
  * @see {@link https://www.rfc-editor.org/info/rfc1468/}

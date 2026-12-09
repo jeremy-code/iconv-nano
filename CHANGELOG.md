@@ -47,7 +47,7 @@
   - Previously, `getCachedTextDecoder` only cached the options that were
     explicitly given using `Object.entries` and `toSorted`. Since there is only
     three options, simply concatenate them deterministically. This comes with the
-    change that now the same instance will be returned when options are ommitted
+    change that now the same instance will be returned when options are omitted
     (which does not touch on this API since the decoders always pass the same
     options), but I suspect that is more desirable behavior anyways.
 
@@ -124,7 +124,7 @@
 
   - Using -1 instead of null makes the lookup about 10.7% faster on mapped code
     points. In practice, when benchmarking `encode`, the lookup contributes very
-    little to the runtime cost, so the performance gains are mostly neglible.
+    little to the runtime cost, so the performance gains are mostly negligible.
 
 - [`93b9d20`](https://github.com/jeremy-code/iconv-nano/commit/93b9d20abb50081a871273152d9f7dd87f2f8595) Thanks [@jeremy-code](https://github.com/jeremy-code)! - perf: only slice buffer if necessary to avoid extra copy
 
