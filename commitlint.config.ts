@@ -1,11 +1,7 @@
-/** @import { UserConfig } from "@commitlint/types" */
-
+import type { UserConfig } from "@commitlint/types";
 import { RuleConfigSeverity } from "@commitlint/types";
 
-/**
- * @satisfies {UserConfig}
- */
-const commitlintConfig = {
+const commitlintConfig: UserConfig = {
   extends: ["@commitlint/config-conventional"],
   rules: {
     "type-enum": [
