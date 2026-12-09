@@ -1,10 +1,16 @@
-# Dependency Resolution (https://pnpm.io/settings/dependency-resolution)
+# Dependency resolution settings (https://pnpm.io/settings/dependency-resolution)
 update:
   githubActions: true
 minimumReleaseAge: 1440 # 1 day in minutes
 minimumReleaseAgeStrict: true
 trustPolicy: no-downgrade
+trustPolicyExcludePrune: true
 blockExoticSubdeps: true
+autoDedupe: true
+
+# Store settings (https://pnpm.io/settings/store)
+lockfile:
+  includeResolutionSettings: true
 
 # Build settings (https://pnpm.io/settings/build)
 verifyDepsBeforeRun: install
