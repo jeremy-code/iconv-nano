@@ -24,14 +24,70 @@ pnpm add iconv-nano    # pnpm
 
 ## Features
 
-<!--
-For unpacked size: `curl -s https://registry.npmjs.org/iconv-nano/latest | jq ".dist.unpackedSize / 1024 | round"`
-For minified and gzipped size: `curl -s https://bundlephobia.com/api/size?package=iconv-nano | jq ".gzip / 1024 | round"`
--->
+<!-- [[[cog
+import gzip
+import subprocess
+import tarfile
+import tempfile
+from pathlib import Path
 
-- Tree-shakable and tiny (285 KiB; 68 KiB gzipped and minified)
+import cog
+
+with tempfile.TemporaryDirectory() as temp_dir:
+  archive_path = Path(temp_dir) / "package.tgz"
+  subprocess.run(
+    ["pnpm", "pack", "--out", archive_path],
+    capture_output=True,
+    check=True,
+  )
+
+  with tarfile.open(archive_path, "r:gz") as archive:
+    unpacked_size = sum(member.size for member in archive.getmembers() if member.isfile())
+
+minified_output = subprocess.run(
+  [
+    "node",
+    "--input-type=module",
+    "-e",
+    """
+        import { rolldown } from "rolldown";
+
+        const bundle = await rolldown({ input: "dist/index.js" });
+        try {
+          const result = await bundle.generate({
+            format: "esm",
+            minify: true,
+          });
+          const chunks = result.output.filter((item) => item.type === "chunk");
+          if (chunks.length !== 1) {
+            throw new Error(`Expected one chunk, got ${chunks.length}`);
+          }
+          process.stdout.write(chunks[0].code);
+        } finally {
+          await bundle.close();
+        }
+        """,
+  ],
+  capture_output=True,
+  check=True,
+)
+gzip_size = len(gzip.compress(minified_output.stdout))
+features = [
+  f"- Tree-shakable and tiny ({unpacked_size // 1024} KiB; {gzip_size // 1024} KiB gzipped and minified)",
+  "- Isomorphic: uses `Uint8Array` and `TextEncoder`/`TextDecoder` APIs",
+  "- Supports all WHATWG encodings",
+]
+cog.outl()
+for feature in features:
+  cog.outl(feature)
+cog.outl()
+]]] -->
+
+- Tree-shakable and tiny (287 KiB; 68 KiB gzipped and minified)
 - Isomorphic: uses `Uint8Array` and `TextEncoder`/`TextDecoder` APIs
 - Supports all WHATWG encodings
+
+<!-- [[[end]]] -->
 
 ## Usage
 
